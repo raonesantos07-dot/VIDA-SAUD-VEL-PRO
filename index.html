@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vida Saudável PRO | Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary: #2ed573;
+            --primary-glow: rgba(46, 213, 115, 0.4);
+            --secondary: #3742fa;
+            --accent: #ff4757;
+            --bg: #f1f2f6;
+            --glass: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(255, 255, 255, 0.3);
+            --text-main: #2f3542;
+            --text-sub: #747d8c;
+            --grad: linear-gradient(135deg, #2ed573 0%, #1abc9c 100%);
+            --grad-ai: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0d0d0d;
+            --glass: rgba(30, 30, 30, 0.6);
+            --card-border: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-sub: #a4b0be;
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding-bottom: 110px;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* Splash Screen */
+        #splash {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--grad);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 9999; transition: opacity 0.8s ease;
+            color: white;
+        }
+
+        /* Layout & Header */
+        header {
+            padding: 50px 25px 30px;
+            background: var(--grad);
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 10px 30px var(--primary-glow);
+            color: white;
+            position: relative;
+        }
+
+        .user-level-badge {
+            position: absolute; top: 50px; right: 25px;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 800;
+            backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .container { padding: 25px; max-width: 500px; margin: auto; }
+
+        /* Glass Cards */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+            animation: cardReveal 0.6s ease-out;
+        }
+
+        @keyframes cardReveal {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Progress Shimmer */
+        .progress-container { position: relative; height: 14px; background: rgba(0,0,0,0.05); border-radius: 10px; overflow: hidden; }
+        .progress-fill {
+            height: 100%; width: 0%;
+            background: var(--grad);
+            border-radius: 10px;
+            position: relative;
+            transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .progress-fill::after {
+            content: ""; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer { 100% { left: 100%; } }
+
+        /* Custom Checklist */
+        .task-row {
+            display: flex; align-items: center; padding: 18px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            cursor: pointer;
+        }
+        .task-row:last-child { border: none; }
+        .task-row:active { transform: scale(0.97); }
+
+        .check-circle {
+            width: 28px; height: 28px; border-radius: 50%;
+            border: 2px solid var(--primary);
+            margin-right: 18px; display: flex; align-items: center; justify-content: center;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .check-circle.checked { background: var(--primary); border-color: var(--primary); color: white; transform: rotate(360deg); }
+        .task-text.strikethrough { text-decoration: line-through; color: var(--text-sub); opacity: 0.6; }
+
+        /* Water Grid Animada */
+        .water-grid { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+        .drop {
+            width: 45px; height: 45px; border-radius: 50% 50% 50% 50% / 80% 80% 30% 30%;
+            background: #d1d8e0; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.2rem; transition: 0.4s;
+        }
+        .drop.active { background: var(--secondary); transform: scale(1.1) translateY(-5px); box-shadow: 0 10px 20px rgba(55, 66, 250, 0.3); }
+
+        /* Navbar Premium */
+        nav {
+            position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 400px;
+            background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            padding: 12px 25px; border-radius: 35px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15); border: 1px solid var(--card-border);
+            z-index: 1000;
+        }
+        .nav-btn { color: var(--text-sub); border: none; background: none; padding: 10px; cursor: pointer; transition: 0.3s; }
+        .nav-btn.active { color: var(--primary); transform: translateY(-5px); }
+        .fab {
+            background: var(--grad); width: 60px; height: 60px; border-radius: 50%;
+            margin-top: -50px; display: flex; align-items: center; justify-content: center;
+            color: white; box-shadow: 0 10px 25px var(--primary-glow);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .fab:active { transform: scale(0.8) rotate(90deg); }
+
+        /* UI Helpers */
+        .ai-badge { background: var(--grad-ai); color: white; padding: 20px; border-radius: 24px; font-weight: 500; font-size: 0.9rem; line-height: 1.5; }
+        .xp-bar { height: 6px; background: rgba(255,255,255,0.3); border-radius: 10px; margin-top: 10px; overflow: hidden; }
+        .xp-fill { height: 100%; background: #fff; width: 40%; transition: 1s; }
+    </style>
+</head>
+<body data-theme="light">
+
+    <div id="splash">
+        <i data-lucide="zap" style="width: 80px; height: 80px; margin-bottom: 20px;"></i>
+        <h1 style="letter-spacing: -1px;">Vida Saudável PRO</h1>
+        <div style="font-size: 0.8rem; opacity: 0.8;">Sua melhor versão começa agora</div>
+    </div>
+
+    <header>
+        <div class="user-level-badge">LEVEL <span id="lvl-num">1</span></div>
+        <h2 style="margin:0; font-weight: 800; font-size: 1.8rem;">Olá, Campeão!</h2>
+        <p style="opacity: 0.9; font-size: 0.9rem; margin-top: 5px;">Próximo passo: <span id="next-task-label">...</span></p>
+        
+        <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+        <div style="font-size: 0.7rem; margin-top: 5px; opacity: 0.8; text-align: right;">EXP: <span id="xp-val">0</span> / 100</div>
+    </header>
+
+    <div class="container">
+        <section id="view-home" class="view">
+            <div class="card ai-badge">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px">
+                    <i data-lucide="sparkles"></i> <strong>Sincronizando IA...</strong>
+                </div>
+                <div id="ai-text">Beba água agora para aumentar seu foco em 15% nas próximas tarefas.</div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px">
+                    <h3 style="margin:0; font-weight: 700;">Progresso do Dia</h3>
+                    <span id="prog-val" style="font-weight: 800; color: var(--primary);">0%</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="main-prog"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-top:0">⏰ Sua Jornada</h3>
+                <div id="task-list"></div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin:0">💧 Hidratação</h3>
+                <div class="water-grid" id="water-grid"></div>
+            </div>
+        </section>
+
+        <section id="view-stats" class="view" style="display:none">
+            <div class="card">
+                <h3>🏆 Suas Medalhas</h3>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px">
+                    <div style="text-align:center; padding:15px; background:rgba(255,215,0,0.1); border-radius:20px">
+                        <i data-lucide="award" style="color:#f1c40f"></i><br><small>3 Dias Seguidos</small>
+                    </div>
+                    <div style="text-align:center; padding:15px; background:rgba(46,213,115,0.1); border-radius:20px">
+                        <i data-lucide="droplets" style="color:#3498db"></i><br><small>Hidratação Master</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-settings" class="view" style="display:none">
+            <div class="card">
+                <h3>⚙️ Preferências</h3>
+                <button onclick="toggleTheme()" class="card" style="width:100%; border:none; cursor:pointer; display:flex; justify-content:space-between">
+                    Modo Escuro / Claro <i data-lucide="moon"></i>
+                </button>
+                <button onclick="resetApp()" class="card" style="width:100%; border:none; color:var(--accent); cursor:pointer">
+                    Zerar Todos os Dados
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('home', this)"><i data-lucide="home"></i></button>
+        <button class="nav-btn" onclick="switchTab('stats', this)"><i data-lucide="bar-chart-3"></i></button>
+        <div class="fab" onclick="addWater()"><i data-lucide="droplet"></i></div>
+        <button class="nav-btn" onclick="askNotify()"><i data-lucide="bell"></i></button>
+        <button class="nav-btn" onclick="switchTab('settings', this)"><i data-lucide="settings"></i></button>
+    </nav>
+
+    <script>
+        // App Engine
+        let db = JSON.parse(localStorage.getItem('VSP_PREMIUM_DB')) || {
+            xp: 0, lvl: 1, water: 0, theme: 'light',
+            tasks: [
+                { id: 1, text: 'Acordar revigorado', time: '06:00', done: false },
+                { id: 2, text: 'Café da manhã nutritivo', time: '08:00', done: false },
+                { id: 3, text: 'Almoço equilibrado', time: '12:30', done: false },
+                { id: 4, text: 'Treino ou Caminhada', time: '18:00', done: false },
+                { id: 5, text: 'Sono profundo', time: '22:30', done: false }
+            ]
+        };
+
+        // Splash screen delay
+        window.onload = () => {
+            lucide.createIcons();
+            setTimeout(() => {
+                document.getElementById('splash').style.opacity = '0';
+                setTimeout(() => document.getElementById('splash').style.display = 'none', 800);
+            }, 1500);
+            renderAll();
+        };
+
+        function renderAll() {
+            renderTasks();
+            renderWater();
+            updateProgress();
+            document.body.setAttribute('data-theme', db.theme);
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('task-list');
+            list.innerHTML = db.tasks.map(t => `
+                <div class="task-row" onclick="toggleTask(${t.id})">
+                    <div class="check-circle ${t.done ? 'checked' : ''}">
+                        ${t.done ? '<i data-lucide="check" style="width:16px"></i>' : ''}
+                    </div>
+                    <div style="flex-grow:1">
+                        <div class="task-text ${t.done ? 'strikethrough' : ''}" style="font-weight:600">${t.text}</div>
+                        <div style="font-size:0.75rem; color:var(--text-sub)">${t.time}</div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+            
+            // IA Next Task
+            const next = db.tasks.find(t => !t.done);
+            document.getElementById('next-task-label').innerText = next ? next.text : "Meta do dia batida!";
+        }
+
+        function renderWater() {
+            const grid = document.getElementById('water-grid');
+            grid.innerHTML = '';
+            for(let i=1; i<=8; i++) {
+                grid.innerHTML += `<div class="drop ${i <= db.water ? 'active' : ''}">💧</div>`;
+            }
+        }
+
+        function toggleTask(id) {
+            const t = db.tasks.find(x => x.id === id);
+            t.done = !t.done;
+            if(t.done) addXP(20);
+            save();
+            renderTasks();
+        }
+
+        function addWater() {
+            if(db.water < 8) {
+                db.water++;
+                addXP(5);
+                save();
+                renderWater();
+                vibrate(40);
+            }
+        }
+
+        function addXP(val) {
+            db.xp += val;
+            if(db.xp >= 100) {
+                db.lvl++;
+                db.xp = 0;
+                alert("🎉 PARABÉNS! Você subiu para o Nível " + db.lvl);
+            }
+            save();
+        }
+
+        function updateProgress() {
+            const completed = db.tasks.filter(t => t.done).length;
+            const waterBonus = db.water / 8;
+            const total = Math.round(((completed + waterBonus) / (db.tasks.length + 1)) * 100);
+            
+            document.getElementById('main-prog').style.width = total + '%';
+            document.getElementById('prog-val').innerText = total + '%';
+            document.getElementById('xp-fill').style.width = db.xp + '%';
+            document.getElementById('xp-val').innerText = db.xp;
+            document.getElementById('lvl-num').innerText = db.lvl;
+        }
+
+        function switchTab(viewId, btn) {
+            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('view-' + viewId).style.display = 'block';
+            btn.classList.add('active');
+            vibrate(20);
+        }
+
+        function toggleTheme() {
+            db.theme = db.theme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', db.theme);
+            save();
+        }
+
+        function save() {
+            localStorage.setItem('VSP_PREMIUM_DB', JSON.stringify(db));
+            updateProgress();
+        }
+
+        function vibrate(ms) { if(navigator.vibrate) navigator.vibrate(ms); }
+
+        function askNotify() {
+            Notification.requestPermission().then(p => { if(p === 'granted') alert("Alertas ativados!"); });
+        }
+
+        function resetApp() {
+            if(confirm("Deseja apagar tudo?")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
